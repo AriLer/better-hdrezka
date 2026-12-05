@@ -1,17 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Panopto plus",
+  "name": "Better HDRezka",
   "version": "1.0.0",
-  "background": {
-    "service_worker": "src/background.js",
-    "type": "module"
-  },
+  "description": "Removes the big black branding bezel around the content on rezka.ag.",
   "content_scripts": [
     {
-      "matches": ["https://hdrezka.ag/*"],
-      "js": ["src/content.js"],
-      "run_at": "document_idle"
+      "matches": ["https://rezka.ag/*", "https://*.rezka.ag/*"],
+      "css": ["src/rezka.css"],
+      "run_at": "document_start"
     }
-  ],
-  "permissions": ["storage", "tabs"]
+  ]
 }

@@ -1,0 +1,37 @@
+/*
+ * Better HDRezka: removes the black branding frame around the page content.
+ * The site puts a full-page branding background (and a top gap for it) on
+ * <body class="active-brand ...">, with the real content in a narrow
+ * fixed-width wrapper in the middle.
+ */
+
+/* Drop the branding background and the empty gap above the content. */
+html,
+body,
+body.active-brand,
+body.active-brand.pp {
+  background: #fff none !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Hide the clickable branding/ad layers that fill the bezel. */
+.b-brand,
+.b-brand-link,
+#brand,
+.branding,
+a.brand-link,
+body > a[href][target="_blank"]:empty {
+  display: none !important;
+}
+
+/* Let the content use the full window width instead of a narrow column. */
+#wrapper,
+.b-wrapper,
+.b-container {
+  width: auto !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-shadow: none !important;
+}
