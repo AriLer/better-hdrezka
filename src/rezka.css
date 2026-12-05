@@ -1,37 +1,18 @@
 /*
  * Better HDRezka: removes the black branding frame around the page content.
- * The site puts a full-page branding background (and a top gap for it) on
- * <body class="active-brand ...">, with the real content in a narrow
- * fixed-width wrapper in the middle.
+ *
+ * The site styles body.active-brand.pp and its #wrapper with !important, so
+ * a plain `body { ... !important }` loses. src/content.js adds our own
+ * classes (.bhd-body, .bhd-wrapper), and the selectors below repeat them to
+ * get a higher specificity than the site's rules, so our !important wins.
  */
 
-/* Drop the branding background and the empty gap above the content. */
-html,
-body,
-body.active-brand,
-body.active-brand.pp {
-  background: #fff none !important;
-  padding-top: 0 !important;
-  margin-top: 0 !important;
+html body.bhd-body.bhd-body.bhd-body {
+  padding: 0 !important;
+  width: 100% !important;
 }
 
-/* Hide the clickable branding/ad layers that fill the bezel. */
-.b-brand,
-.b-brand-link,
-#brand,
-.branding,
-a.brand-link,
-body > a[href][target="_blank"]:empty {
-  display: none !important;
-}
-
-/* Let the content use the full window width instead of a narrow column. */
-#wrapper,
-.b-wrapper,
-.b-container {
-  width: auto !important;
-  max-width: none !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  box-shadow: none !important;
+html body.bhd-body.bhd-body.bhd-body #wrapper.bhd-wrapper.bhd-wrapper {
+  margin: 0 !important;
+  width: 100% !important;
 }

@@ -11,5 +11,7 @@ pages) and removes the big black branding frame around the page content.
 
 ## Tweaking
 
-All the styling is in `src/rezka.css`. After changing it, click the reload
+`src/content.js` adds the classes `bhd-body` to `<body>` and `bhd-wrapper`
+to `#wrapper`; `src/rezka.css` styles them (the repeated class names raise
+the specificity so they beat the site's own `!important` rules). After a change, click the reload
 icon on the extension in `chrome://extensions`, then reload the site.

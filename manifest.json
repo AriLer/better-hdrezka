@@ -5,8 +5,16 @@
   "description": "Removes the big black branding bezel around the content on rezka.ag.",
   "content_scripts": [
     {
-      "matches": ["https://rezka.ag/*", "https://*.rezka.ag/*"],
-      "css": ["src/rezka.css"],
+      "matches": [
+        "https://rezka.ag/*",
+        "https://*.rezka.ag/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "css": [
+        "src/rezka.css"
+      ],
       "run_at": "document_start"
     }
   ]
